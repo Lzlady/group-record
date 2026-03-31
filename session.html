@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>團體紀錄</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-session">
+  <div class="page-auth-bar no-print" id="page-auth-bar"></div>
+  <div class="a4-sheet session-document">
+    <header class="session-header-block">
+      <h1 class="system-title session-main-title" id="session-title"></h1>
+      <div class="session-meta-inline" role="group" aria-label="日期時間與紀錄者">
+        <div class="session-meta-inline-item">
+          <label for="session-doc-date">Date</label>
+          <input type="date" id="session-doc-date" class="session-line-input">
+        </div>
+        <div class="session-meta-inline-item">
+          <label for="session-doc-time">Time</label>
+          <input type="time" id="session-doc-time" class="session-line-input">
+        </div>
+        <div class="session-meta-inline-item session-meta-inline-item-grow">
+          <label for="session-recorder">Recorder</label>
+          <input type="text" id="session-recorder" class="session-line-input" autocomplete="off" placeholder="">
+        </div>
+      </div>
+    </header>
+
+    <!--
+      固定座位：8 個圍圈位置（中性編號 1–8）。日後可與主表 .member-seat-display 以 data-seat-number、data-member-code 連動。
+    -->
+    <section class="session-section" aria-labelledby="session-seatmap-heading">
+      <div class="session-seatmap-head">
+        <h2 id="session-seatmap-heading" class="session-section-title">固定座位示意圖</h2>
+        <button type="button" class="btn btn-danger btn-sm" id="session-reset-seats-btn">清空座位配置</button>
+      </div>
+      <div class="seat-map seat-map-ring-wrap" id="session-seat-map" data-seat-map-root>
+        <div class="seat-ring" role="list" aria-label="八個固定座位位置（由正上方順時針為 1號座至 8號座）">
+          <div class="seat-block seat-map-slot" role="listitem" style="--a: -90deg;" data-seat-number="1" data-seat-text="1號座" id="session-seat-slot-1" tabindex="-1" aria-label="1號座（目前：未分配）"></div>
+          <div class="seat-block seat-map-slot" role="listitem" style="--a: -45deg;" data-seat-number="2" data-seat-text="2號座" id="session-seat-slot-2" tabindex="-1" aria-label="2號座（目前：未分配）"></div>
+          <div class="seat-block seat-map-slot" role="listitem" style="--a: 0deg;" data-seat-number="3" data-seat-text="3號座" id="session-seat-slot-3" tabindex="-1" aria-label="3號座（目前：未分配）"></div>
+          <div class="seat-block seat-map-slot" role="listitem" style="--a: 45deg;" data-seat-number="4" data-seat-text="4號座" id="session-seat-slot-4" tabindex="-1" aria-label="4號座（目前：未分配）"></div>
+          <div class="seat-block seat-map-slot" role="listitem" style="--a: 90deg;" data-seat-number="5" data-seat-text="5號座" id="session-seat-slot-5" tabindex="-1" aria-label="5號座（目前：未分配）"></div>
+          <div class="seat-block seat-map-slot" role="listitem" style="--a: 135deg;" data-seat-number="6" data-seat-text="6號座" id="session-seat-slot-6" tabindex="-1" aria-label="6號座（目前：未分配）"></div>
+          <div class="seat-block seat-map-slot" role="listitem" style="--a: 180deg;" data-seat-number="7" data-seat-text="7號座" id="session-seat-slot-7" tabindex="-1" aria-label="7號座（目前：未分配）"></div>
+          <div class="seat-block seat-map-slot" role="listitem" style="--a: 225deg;" data-seat-number="8" data-seat-text="8號座" id="session-seat-slot-8" tabindex="-1" aria-label="8號座（目前：未分配）"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主紀錄表 -->
+    <section class="session-section" aria-labelledby="session-record-heading">
+      <h2 id="session-record-heading" class="session-section-title">主紀錄表</h2>
+      <div class="session-table-wrap">
+        <table class="session-record-table">
+          <colgroup>
+            <col class="session-col-member">
+            <col class="session-col-seat">
+            <col class="session-col-panss">
+            <col class="session-col-notes">
+            <col class="session-col-panss">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">成員</th>
+              <th scope="col">座位</th>
+              <th scope="col">PANSS前測</th>
+              <th scope="col">整體反應</th>
+              <th scope="col">PANSS後測</th>
+            </tr>
+          </thead>
+          <tbody id="session-record-members" data-member-rows-root>
+            <tr class="session-row-leader" data-member-code="leader">
+              <th scope="row">Leader</th>
+              <td class="session-cell-seat member-seat-cell" data-member-code="leader">
+                <span class="member-seat-display" id="member-seat-leader" data-assigned-seat="" aria-label="Leader 所指派座位">待選</span>
+              </td>
+              <td class="session-cell-na">不適用</td>
+              <td class="session-cell-na">不適用</td>
+              <td class="session-cell-na">不適用</td>
+            </tr>
+            <tr class="session-row-leader" data-member-code="co-leader">
+              <th scope="row">Co-Leader</th>
+              <td class="session-cell-seat member-seat-cell" data-member-code="co-leader">
+                <span class="member-seat-display" id="member-seat-co-leader" data-assigned-seat="" aria-label="Co-Leader 所指派座位">待選</span>
+              </td>
+              <td class="session-cell-na">不適用</td>
+              <td class="session-cell-na">不適用</td>
+              <td class="session-cell-na">不適用</td>
+            </tr>
+            <tr data-member-code="a">
+              <th scope="row">A</th>
+              <td class="session-cell-seat member-seat-cell" data-member-code="a">
+                <span class="member-seat-display" id="member-seat-a" data-assigned-seat="" aria-label="成員 A 所指派座位">待選</span>
+              </td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">前測</button></td>
+              <td class="session-cell-text"><textarea class="session-notes" rows="7" placeholder="整體反應"></textarea></td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">後測</button></td>
+            </tr>
+            <tr data-member-code="b">
+              <th scope="row">B</th>
+              <td class="session-cell-seat member-seat-cell" data-member-code="b">
+                <span class="member-seat-display" id="member-seat-b" data-assigned-seat="" aria-label="成員 B 所指派座位">待選</span>
+              </td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">前測</button></td>
+              <td class="session-cell-text"><textarea class="session-notes" rows="7" placeholder="整體反應"></textarea></td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">後測</button></td>
+            </tr>
+            <tr data-member-code="c">
+              <th scope="row">C</th>
+              <td class="session-cell-seat member-seat-cell" data-member-code="c">
+                <span class="member-seat-display" id="member-seat-c" data-assigned-seat="" aria-label="成員 C 所指派座位">待選</span>
+              </td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">前測</button></td>
+              <td class="session-cell-text"><textarea class="session-notes" rows="7" placeholder="整體反應"></textarea></td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">後測</button></td>
+            </tr>
+            <tr data-member-code="d">
+              <th scope="row">D</th>
+              <td class="session-cell-seat member-seat-cell" data-member-code="d">
+                <span class="member-seat-display" id="member-seat-d" data-assigned-seat="" aria-label="成員 D 所指派座位">待選</span>
+              </td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">前測</button></td>
+              <td class="session-cell-text"><textarea class="session-notes" rows="7" placeholder="整體反應"></textarea></td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">後測</button></td>
+            </tr>
+            <tr data-member-code="e">
+              <th scope="row">E</th>
+              <td class="session-cell-seat member-seat-cell" data-member-code="e">
+                <span class="member-seat-display" id="member-seat-e" data-assigned-seat="" aria-label="成員 E 所指派座位">待選</span>
+              </td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">前測</button></td>
+              <td class="session-cell-text"><textarea class="session-notes" rows="7" placeholder="整體反應"></textarea></td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">後測</button></td>
+            </tr>
+            <tr data-member-code="f">
+              <th scope="row">F</th>
+              <td class="session-cell-seat member-seat-cell" data-member-code="f">
+                <span class="member-seat-display" id="member-seat-f" data-assigned-seat="" aria-label="成員 F 所指派座位">待選</span>
+              </td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">前測</button></td>
+              <td class="session-cell-text"><textarea class="session-notes" rows="7" placeholder="整體反應"></textarea></td>
+              <td class="session-cell-btn"><button type="button" class="btn btn-panss">後測</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="session-section session-footer-actions no-print" aria-label="頁面操作">
+      <div class="session-action-row session-action-row--main">
+        <button type="button" class="btn btn-primary-doc" id="session-save-btn" title="確認完成本次團體紀錄並返回首頁">儲存</button>
+        <button type="button" class="btn btn-secondary" id="session-print-btn">列印本次</button>
+        <a href="index.html" class="btn btn-secondary session-link-home">回首頁</a>
+      </div>
+    </footer>
+  </div>
+  <script src="session.js" defer></script>
+</body>
+</html>

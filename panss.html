@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PANSS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-panss">
+  <div class="page-auth-bar no-print" id="page-auth-bar"></div>
+  <div class="a4-sheet panss-document">
+    <header class="sheet-header panss-sheet-header">
+      <div id="panss-summary" class="panss-summary"></div>
+    </header>
+
+    <section class="panss-form-section" aria-labelledby="panss-form-heading">
+      <h2 id="panss-form-heading" class="panss-form-title">PANSS 中文施測量表</h2>
+      <div class="panss-guide" aria-label="評分說明">
+        1 = 無｜2 = 極輕｜3 = 輕度｜4 = 中度｜5 = 中重度｜6 = 重度｜7 = 極重度
+      </div>
+      <div id="panss-progress" class="panss-progress" role="status" aria-live="polite">已完成 0 / 30 題</div>
+      <p id="panss-form-hint" class="panss-form-hint" hidden></p>
+      <div class="panss-table-wrap">
+        <table class="panss-score-table">
+          <thead>
+            <tr>
+              <th scope="col" class="panss-col-code">題號</th>
+              <th scope="col" class="panss-col-item">項目</th>
+              <th scope="col" class="panss-col-score">1</th>
+              <th scope="col" class="panss-col-score">2</th>
+              <th scope="col" class="panss-col-score">3</th>
+              <th scope="col" class="panss-col-score">4</th>
+              <th scope="col" class="panss-col-score">5</th>
+              <th scope="col" class="panss-col-score">6</th>
+              <th scope="col" class="panss-col-score">7</th>
+            </tr>
+          </thead>
+          <tbody id="panss-score-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panss-totals" aria-label="總分統計">
+        <div class="panss-total-item">正性總分（P）：<span id="panss-total-p">0</span></div>
+        <div class="panss-total-item">負性總分（N）：<span id="panss-total-n">0</span></div>
+        <div class="panss-total-item">一般總分（G）：<span id="panss-total-g">0</span></div>
+        <div class="panss-total-item panss-total-all">PANSS 總分（P+N+G）：<span id="panss-total-all">0</span></div>
+      </div>
+
+      <div class="panss-actions no-print">
+        <button type="button" class="btn btn-secondary" id="panss-back-btn">返回團體紀錄</button>
+        <button type="button" class="btn btn-primary-doc" id="panss-save-btn">儲存</button>
+      </div>
+    </section>
+  </div>
+  <script src="panss.js" defer></script>
+</body>
+</html>

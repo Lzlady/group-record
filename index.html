@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>團體紀錄 — 首頁</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-index">
+  <div class="page-auth-bar no-print" id="page-auth-bar"></div>
+  <div class="a4-sheet">
+    <header class="sheet-header">
+      <h1 class="system-title">5I病房團體治療紀錄</h1>
+      <p class="system-subtitle">GROUP SESSION RECORD</p>
+    </header>
+
+    <section class="section block-form" aria-labelledby="meta-heading">
+      <h2 id="meta-heading" class="section-title">團體基本資料</h2>
+      <div class="form-grid">
+        <div class="form-row">
+          <div class="field">
+            <label for="group-theme">團體主題名稱</label>
+            <input type="text" id="group-theme" name="groupTheme" autocomplete="off" placeholder="請輸入團體主題">
+          </div>
+          <div class="field">
+            <label for="group-period">團體期間</label>
+            <input type="text" id="group-period" name="groupPeriod" autocomplete="off" placeholder="例：114年3月–114年6月">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="leader">帶領者</label>
+            <input type="text" id="leader" name="leader" autocomplete="off" placeholder="姓名">
+          </div>
+          <div class="field">
+            <label for="co-leader">協同帶領者</label>
+            <input type="text" id="co-leader" name="coLeader" autocomplete="off" placeholder="姓名（無請留空）">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="overview-heading">
+      <h2 id="overview-heading" class="section-title">團體總覽</h2>
+      <div class="table-wrap">
+        <table class="data-table overview-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-num">次數</th>
+              <th scope="col" class="col-date">日期</th>
+              <th scope="col" class="col-time">時間</th>
+              <th scope="col" class="col-theme">主題</th>
+              <th scope="col" class="col-status">狀態</th>
+              <th scope="col" class="col-action">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="session-num">第1次</th>
+              <td><input type="date" class="cell-input" aria-label="第1次 日期"></td>
+              <td><input type="time" class="cell-input" aria-label="第1次 時間"></td>
+              <td><input type="text" class="cell-input" aria-label="第1次 主題" placeholder="本場次主題"></td>
+              <td><span class="status-badge">未完成</span></td>
+              <td><button type="button" class="btn btn-sm btn-enter">進入</button></td>
+            </tr>
+            <tr>
+              <th scope="row" class="session-num">第2次</th>
+              <td><input type="date" class="cell-input" aria-label="第2次 日期"></td>
+              <td><input type="time" class="cell-input" aria-label="第2次 時間"></td>
+              <td><input type="text" class="cell-input" aria-label="第2次 主題" placeholder="本場次主題"></td>
+              <td><span class="status-badge">未完成</span></td>
+              <td><button type="button" class="btn btn-sm btn-enter">進入</button></td>
+            </tr>
+            <tr>
+              <th scope="row" class="session-num">第3次</th>
+              <td><input type="date" class="cell-input" aria-label="第3次 日期"></td>
+              <td><input type="time" class="cell-input" aria-label="第3次 時間"></td>
+              <td><input type="text" class="cell-input" aria-label="第3次 主題" placeholder="本場次主題"></td>
+              <td><span class="status-badge">未完成</span></td>
+              <td><button type="button" class="btn btn-sm btn-enter">進入</button></td>
+            </tr>
+            <tr>
+              <th scope="row" class="session-num">第4次</th>
+              <td><input type="date" class="cell-input" aria-label="第4次 日期"></td>
+              <td><input type="time" class="cell-input" aria-label="第4次 時間"></td>
+              <td><input type="text" class="cell-input" aria-label="第4次 主題" placeholder="本場次主題"></td>
+              <td><span class="status-badge">未完成</span></td>
+              <td><button type="button" class="btn btn-sm btn-enter">進入</button></td>
+            </tr>
+            <tr>
+              <th scope="row" class="session-num">第5次</th>
+              <td><input type="date" class="cell-input" aria-label="第5次 日期"></td>
+              <td><input type="time" class="cell-input" aria-label="第5次 時間"></td>
+              <td><input type="text" class="cell-input" aria-label="第5次 主題" placeholder="本場次主題"></td>
+              <td><span class="status-badge">未完成</span></td>
+              <td><button type="button" class="btn btn-sm btn-enter">進入</button></td>
+            </tr>
+            <tr>
+              <th scope="row" class="session-num">第6次</th>
+              <td><input type="date" class="cell-input" aria-label="第6次 日期"></td>
+              <td><input type="time" class="cell-input" aria-label="第6次 時間"></td>
+              <td><input type="text" class="cell-input" aria-label="第6次 主題" placeholder="本場次主題"></td>
+              <td><span class="status-badge">未完成</span></td>
+              <td><button type="button" class="btn btn-sm btn-enter">進入</button></td>
+            </tr>
+            <tr>
+              <th scope="row" class="session-num">第7次</th>
+              <td><input type="date" class="cell-input" aria-label="第7次 日期"></td>
+              <td><input type="time" class="cell-input" aria-label="第7次 時間"></td>
+              <td><input type="text" class="cell-input" aria-label="第7次 主題" placeholder="本場次主題"></td>
+              <td><span class="status-badge">未完成</span></td>
+              <td><button type="button" class="btn btn-sm btn-enter">進入</button></td>
+            </tr>
+            <tr>
+              <th scope="row" class="session-num">第8次</th>
+              <td><input type="date" class="cell-input" aria-label="第8次 日期"></td>
+              <td><input type="time" class="cell-input" aria-label="第8次 時間"></td>
+              <td><input type="text" class="cell-input" aria-label="第8次 主題" placeholder="本場次主題"></td>
+              <td><span class="status-badge">未完成</span></td>
+              <td><button type="button" class="btn btn-sm btn-enter">進入</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="section sheet-actions sheet-actions--index no-print" aria-label="批次操作">
+      <div class="action-row action-row--index">
+        <button type="button" class="btn btn-secondary" id="index-export-season-btn">匯出整季</button>
+        <button type="button" class="btn btn-secondary" id="index-print-season-btn">列印整季</button>
+        <button type="button" class="btn btn-danger" id="index-clear-season-btn">一鍵清空</button>
+      </div>
+    </footer>
+  </div>
+  <div id="index-print-season-root" class="index-print-season" aria-hidden="true"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>

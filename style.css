@@ -1,0 +1,1336 @@
+/* 共用與首頁（團體紀錄） */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  line-height: 1.45;
+  color: #1a1a1a;
+  background: #e9ecef;
+}
+
+.page-auth-bar {
+  position: fixed;
+  top: 0.95rem;
+  right: 1.15rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid #d8dde3;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 1px 5px rgba(15, 34, 58, 0.08);
+  font-size: 0.84rem;
+  color: #2f3f50;
+}
+
+.page-auth-label {
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.page-auth-logout {
+  min-height: 1.85rem;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid #d2d8de;
+  border-radius: 4px;
+  background: #f8fafc;
+  color: #1f4a73;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.page-auth-logout:hover {
+  color: #123451;
+  background: #eef3f8;
+  border-color: #aeb9c4;
+  text-decoration: underline;
+  text-underline-offset: 0.14rem;
+}
+
+/* A4 置中紙張區 */
+.page-index {
+  padding: 2rem 1rem 3rem;
+}
+
+.page-session {
+  padding: 2rem 1rem 3rem;
+}
+
+.page-login {
+  padding: 2rem 1rem 3rem;
+}
+
+.session-sheet-header {
+  margin-bottom: 1.5rem;
+}
+
+.a4-sheet {
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 2.75rem 2rem 2.25rem;
+  background: #fff;
+  border: 1px solid #c5cdd3;
+  box-shadow: 0 2px 12px rgba(15, 34, 58, 0.08);
+}
+
+.sheet-header {
+  text-align: center;
+  padding: 1.5rem 1rem 1.75rem;
+  margin: 0 -0.25rem 2rem;
+  border-bottom: 1px solid #cfd8e0;
+}
+
+.system-title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #1e3a5f;
+}
+
+.system-subtitle {
+  margin: 0.65rem 0 0;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: #6b7c8b;
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #dee5eb;
+}
+
+/* 表單區塊 */
+.block-form {
+  background: #fff;
+  border: 1px solid #d8e0e6;
+  border-radius: 4px;
+  padding: 1.25rem 1.35rem 1.35rem;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem 2rem;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1.05rem;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.45rem;
+  min-height: 1.15em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3d4f5f;
+  line-height: 1.2;
+}
+
+.field input[type="text"] {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #1a1a1a;
+  border: 1px solid #d4dae0;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.field input[type="text"]:focus {
+  outline: none;
+  border-color: #2c5282;
+  box-shadow: 0 0 0 2px rgba(44, 82, 130, 0.15);
+}
+
+.field input::placeholder {
+  color: #8a96a3;
+}
+
+/* 表格 */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #c8d0d8;
+  border-radius: 4px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  background: #fff;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.7rem 0.65rem;
+  border: 1px solid #d8dde3;
+  vertical-align: middle;
+}
+
+.data-table thead th {
+  background: #e8eaed;
+  font-weight: 600;
+  color: #1e3a5f;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: #f9fbfc;
+}
+
+.session-num {
+  font-weight: 600;
+  text-align: center;
+  color: #2d3748;
+  white-space: nowrap;
+  width: 4.5rem;
+}
+
+.col-date {
+  min-width: 9.5rem;
+}
+
+.col-time {
+  min-width: 6.5rem;
+}
+
+.col-theme {
+  min-width: 8rem;
+}
+
+.col-status {
+  text-align: center;
+  width: 5.5rem;
+}
+
+.col-action {
+  text-align: center;
+  width: 4.5rem;
+}
+
+.cell-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.35rem;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  font-size: inherit;
+  border: 1px solid #d4dae0;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.cell-input:focus {
+  outline: none;
+  border-color: #2c5282;
+  box-shadow: 0 0 0 2px rgba(44, 82, 130, 0.12);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a85a1a;
+  background: #fff2e5;
+  border: 1px solid #f0c9a0;
+  border-radius: 4px;
+}
+
+.status-badge--complete {
+  color: #1d5c3a;
+  background: #e8f5ed;
+  border-color: #9dcbb0;
+}
+
+/* 按鈕 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.375rem;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-sm {
+  min-height: 2.125rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.btn-enter {
+  color: #fff;
+  background: #2563eb;
+  border-color: #1d4ed8;
+}
+
+.btn-enter:hover {
+  background: #1d4ed8;
+  border-color: #1e40af;
+}
+
+.btn-secondary {
+  color: #374151;
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.btn-secondary:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+  color: #1f2937;
+}
+
+.btn-danger {
+  color: #fff;
+  background: #dc2626;
+  border-color: #b91c1c;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+  border-color: #991b1b;
+}
+
+/* 頁尾操作區 */
+.sheet-actions {
+  padding-top: 1rem;
+  margin-bottom: 0;
+  border-top: 1px solid #dee5eb;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.sheet-actions--index .action-row--index {
+  justify-content: center;
+  max-width: 38rem;
+  margin: 0 auto;
+  gap: 0.75rem 1rem;
+}
+
+.sheet-actions--index .action-row--index > .btn {
+  flex: 1 1 8.5rem;
+  min-width: 7rem;
+  max-width: 12rem;
+}
+
+/* —— Login 頁 —— */
+.page-login .login-document {
+  max-width: 210mm;
+}
+
+.login-header {
+  margin-bottom: 1.4rem;
+}
+
+.login-section {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 1.2rem 1.2rem 1.35rem;
+  border: 1px solid #d8e0e6;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.login-field input[type="text"] {
+  min-height: 2.45rem;
+}
+
+.login-error-msg {
+  margin: 0;
+  min-height: 1.2rem;
+  font-size: 0.82rem;
+  color: #b91c1c;
+}
+
+.login-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.25rem;
+}
+
+.login-actions .btn {
+  min-width: 7.5rem;
+}
+
+/* —— Session 單次紀錄頁 —— */
+.page-session .session-document {
+  min-height: auto;
+}
+
+/* Session 頁頂：標題 + Date / Time / Recorder 一列 */
+.session-header-block {
+  text-align: center;
+  padding: 1rem 0.5rem 1.35rem;
+  margin: 0 -0.25rem 1.5rem;
+  border-bottom: 1px solid #cfd8e0;
+}
+
+.session-main-title {
+  margin: 0 0 1rem;
+}
+
+.session-meta-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1rem 1.75rem;
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.session-meta-inline-item {
+  flex: 0 1 auto;
+  min-width: 6.5rem;
+}
+
+.session-meta-inline-item-grow {
+  flex: 1 1 12rem;
+  min-width: 10rem;
+  max-width: 20rem;
+}
+
+.session-meta-inline-item label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #4a5568;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.page-session .session-section-title {
+  margin: 0 0 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid #c5cdd3;
+  letter-spacing: 0.02em;
+}
+
+.session-seatmap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+.session-seatmap-head .session-section-title {
+  margin-bottom: 0;
+  flex: 1 1 auto;
+}
+
+.session-section {
+  margin-bottom: 1.5rem;
+}
+
+.session-line-input {
+  width: 100%;
+  padding: 0.35rem 0.15rem 0.4rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  border: none;
+  border-bottom: 1px solid #6b7280;
+  border-radius: 0;
+  background: transparent;
+}
+
+.session-line-input:focus {
+  outline: none;
+  border-bottom-color: #1e3a5f;
+  background: #fafbfc;
+}
+
+/* 環狀固定座位（8 席：Leader … F） */
+.seat-map-ring-wrap {
+  padding: 1.25rem 0.75rem 1.5rem;
+}
+
+.seat-map {
+  border: 1px solid #d8dde3;
+  background: #fff;
+}
+
+.seat-ring {
+  position: relative;
+  width: min(100%, 19rem);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  --ring-r: min(30vw, 6.85rem);
+}
+
+@media (min-width: 480px) {
+  .seat-ring {
+    --ring-r: 7rem;
+  }
+}
+
+.seat-ring .seat-block {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4.35rem;
+  min-height: 2.45rem;
+  padding: 0.15rem;
+  margin-left: -2.175rem;
+  margin-top: -1.225rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px dashed #8b95a1;
+  border-radius: 4px;
+  background: #f9fafb;
+  box-sizing: border-box;
+  transform: rotate(var(--a)) translateY(calc(-1 * var(--ring-r))) rotate(calc(-1 * var(--a)));
+}
+
+/* 座位圖顯示文字（未分配顯示座位號，分配後顯示成員） */
+.seat-ring .seat-map-slot::after {
+  content: attr(data-seat-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #374151;
+  line-height: 1;
+  user-select: none;
+}
+
+.seat-map-slot {
+  cursor: pointer;
+}
+
+.seat-map-slot:hover {
+  background: #eef2f7;
+}
+
+.seat-map-slot[data-assigned-member]::after {
+  color: #1e3a5f;
+  font-weight: 700;
+}
+
+.session-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #b0b8c0;
+}
+
+.session-record-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  background: #fff;
+}
+
+.session-record-table col.session-col-member {
+  width: 5rem;
+}
+
+.session-record-table col.session-col-seat {
+  width: 6.75rem;
+}
+
+.session-record-table col.session-col-panss {
+  width: 6.35rem;
+}
+
+.session-record-table col.session-col-notes {
+  width: auto;
+}
+
+.session-record-table th,
+.session-record-table td {
+  border: 1px solid #b0b8c0;
+  padding: 0.55rem 0.5rem;
+  vertical-align: middle;
+}
+
+.session-record-table thead th {
+  background: #e8eaed;
+  font-weight: 600;
+  color: #1e2937;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.session-record-table tbody th[scope="row"] {
+  background: #f3f4f6;
+  font-weight: 600;
+  text-align: center;
+  color: #1e2937;
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+}
+
+.session-cell-na {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.8rem;
+  background: #f9fafb;
+}
+
+.session-cell-seat {
+  text-align: center;
+}
+
+/* 與座位圖連動預留：JS 可寫入 #member-seat-* 文字並設定 data-assigned-seat="1"…"8" */
+.member-seat-display {
+  display: inline-block;
+  min-width: 2.25rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: #a0aec0;
+}
+
+.member-seat-display:not([data-assigned-seat=""]) {
+  color: #1a1a1a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.session-cell-btn {
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.session-cell-text {
+  vertical-align: top;
+  background: #fff;
+}
+
+.session-notes {
+  display: block;
+  width: 100%;
+  min-height: 9.5rem;
+  margin: 0;
+  padding: 0.5rem 0.55rem;
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+  border: 1px solid #c5cdd3;
+  border-radius: 2px;
+  background: #fff;
+  resize: vertical;
+}
+
+.session-notes:focus {
+  outline: none;
+  border-color: #2c5282;
+  box-shadow: 0 0 0 1px rgba(44, 82, 130, 0.2);
+}
+
+.btn-panss {
+  min-height: 2rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  color: #374151;
+  background: #f3f4f6;
+  border: 1px solid #9ca3af;
+}
+
+.btn-panss:hover {
+  background: #e5e7eb;
+  border-color: #6b7280;
+}
+
+.btn-primary-doc {
+  color: #fff;
+  background: #1e4976;
+  border-color: #153a5f;
+}
+
+.btn-primary-doc:hover {
+  background: #153a5f;
+  border-color: #0f2d4a;
+}
+
+.session-footer-actions {
+  margin-top: 1.75rem;
+  padding-top: 1.15rem;
+  margin-bottom: 0;
+  border-top: 1px solid #c5cdd3;
+}
+
+.session-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.75rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.session-action-row--main {
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.session-action-row--main > .btn,
+.session-action-row--main > .session-link-home {
+  flex: 1 1 7.5rem;
+  min-width: 7.25rem;
+  max-width: 12rem;
+  text-align: center;
+}
+
+a.session-link-home {
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+a.session-link-home:hover {
+  text-decoration: none;
+}
+
+.session-invalid-param {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #e7a307;
+  border-radius: 4px;
+}
+
+/* —— PANSS 頁顯示區 —— */
+.page-panss {
+  padding: 2rem 1rem 3rem;
+}
+
+.panss-document {
+  padding: 0 0 0.25rem;
+}
+
+.panss-sheet-header {
+  padding: 1.25rem 1rem 1rem;
+}
+
+.panss-summary {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e3a5f;
+  letter-spacing: 0.02em;
+}
+
+.panss-form-section {
+  margin-top: 0.5rem;
+  padding: 0 0.25rem 1.25rem;
+}
+
+.panss-form-title {
+  margin: 0 0 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #dee5eb;
+}
+
+.panss-guide {
+  margin: 0 0 0.85rem;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.82rem;
+  color: #374151;
+  background: #fff;
+  border: 1px solid #d8e0e6;
+  border-radius: 4px;
+}
+
+.panss-progress {
+  margin: 0 0 0.85rem;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #4b5563;
+  letter-spacing: 0.02em;
+}
+
+.panss-progress--complete {
+  color: #166534;
+  font-weight: 700;
+}
+
+.btn.panss-save-btn-ready {
+  background: #0c2740;
+  border-color: #081b2d;
+  box-shadow: 0 2px 10px rgba(8, 27, 45, 0.28);
+}
+
+.btn.panss-save-btn-ready:hover {
+  background: #081b2d;
+  border-color: #05121f;
+}
+
+.panss-form-hint {
+  margin: 0 0 0.85rem;
+  font-size: 0.85rem;
+  color: #a16207;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 4px;
+  padding: 0.5rem 0.65rem;
+}
+
+.panss-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #c8d0d8;
+  border-radius: 4px;
+}
+
+.panss-score-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 46rem;
+  font-size: 0.82rem;
+  background: #fff;
+}
+
+.panss-score-table th,
+.panss-score-table td {
+  border: 1px solid #d8dde3;
+  padding: 0.45rem 0.55rem;
+  vertical-align: middle;
+}
+
+.panss-score-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #e8eaed;
+  font-weight: 600;
+  color: #1e2937;
+  text-align: center;
+}
+
+.panss-col-code {
+  width: 8%;
+}
+
+.panss-col-cat {
+  width: 9rem;
+}
+
+.panss-col-item {
+  width: 28%;
+}
+
+.panss-col-score {
+  width: 9.14%;
+}
+
+.panss-item-code {
+  text-align: center;
+  font-weight: 600;
+  background: #f9fafb;
+  color: #374151;
+}
+
+.panss-item-cat {
+  text-align: center;
+  color: #374151;
+  font-size: 0.78rem;
+}
+
+.panss-item-name {
+  color: #111827;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.panss-score-table th:nth-child(2),
+.panss-score-table td:nth-child(2) {
+  width: 28%;
+  text-align: center;
+}
+
+.panss-score-cell {
+  text-align: center;
+  min-width: 2.45rem;
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+}
+
+.panss-score-radio {
+  width: 1rem;
+  height: 1rem;
+  vertical-align: middle;
+}
+
+.panss-score-radio:focus-visible {
+  outline: 2px solid #2c5282;
+  outline-offset: 2px;
+}
+
+.panss-actions {
+  margin-top: 1.15rem;
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.panss-totals {
+  margin-top: 0.95rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d8e0e6;
+  border-radius: 4px;
+  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.85rem;
+}
+
+.panss-total-item {
+  font-size: 0.84rem;
+  color: #1f2937;
+}
+
+.panss-total-all {
+  font-weight: 700;
+  color: #1e3a5f;
+}
+
+/* 首頁整季列印：畫面不顯示預組區塊，僅在列印流程中注入內容 */
+.index-print-season {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  .page-index > .a4-sheet {
+    display: none !important;
+  }
+
+  .page-index .index-print-season {
+    display: block !important;
+  }
+
+  .index-print-doc {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #111;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .index-print-header {
+    text-align: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #1e3a5f;
+  }
+
+  .index-print-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #111;
+  }
+
+  .index-print-subtitle {
+    margin: 0.35rem 0 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: #444;
+    text-transform: uppercase;
+  }
+
+  .index-print-section {
+    margin-bottom: 1.1rem;
+  }
+
+  .index-print-section-title,
+  .index-print-session-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111;
+    border-bottom: 1px solid #333;
+    padding-bottom: 0.35rem;
+  }
+
+  .index-print-meta-dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .index-print-meta-dl > div {
+    margin: 0;
+  }
+
+  .index-print-meta-dl dt {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .index-print-meta-dl dd {
+    margin: 0.15rem 0 0;
+    min-height: 1.2em;
+    border-bottom: 1px solid #bbb;
+  }
+
+  .index-print-session-block {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 3px double #333;
+    page-break-inside: auto;
+  }
+
+  .index-print-session-block--pagebreak {
+    page-break-before: always;
+  }
+
+  .index-print-session-overview,
+  .index-print-session-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin: 0.35rem 0 0.65rem;
+    font-size: 0.88rem;
+    color: #222;
+  }
+
+  .index-print-session-overview strong,
+  .index-print-session-meta strong {
+    font-weight: 600;
+    color: #111;
+  }
+
+  .index-print-subhead {
+    margin: 0.85rem 0 0.35rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1e3a5f;
+  }
+
+  .index-print-empty-note {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: #555;
+    font-style: italic;
+  }
+
+  .index-print-seat-table {
+    width: 100%;
+    max-width: 16rem;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin: 0 0 0.25rem;
+  }
+
+  .index-print-seat-table th,
+  .index-print-seat-table td {
+    border: 1px solid #666;
+    padding: 0.2rem 0.45rem;
+    text-align: left;
+  }
+
+  .index-print-seat-table th {
+    width: 3.5rem;
+    background: #e8eaed;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .index-print-record-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    margin-top: 0.35rem;
+  }
+
+  .index-print-record-table th,
+  .index-print-record-table td {
+    border: 1px solid #444;
+    padding: 0.28rem 0.4rem;
+    vertical-align: top;
+  }
+
+  .index-print-record-table thead th {
+    background: #e8eaed !important;
+    font-weight: 700;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .index-print-record-table tbody th {
+    background: #f3f4f6;
+    font-weight: 600;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .index-print-na {
+    text-align: center;
+    color: #666;
+    background: #fafafa;
+  }
+
+  .index-print-panss {
+    white-space: nowrap;
+    font-size: 0.76rem;
+  }
+
+  .index-print-notes {
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 2em;
+  }
+
+  .page-index,
+  .page-session,
+  .page-panss {
+    padding: 0;
+  }
+
+  .page-panss {
+    background: #fff !important;
+    font-family: "Times New Roman", Times, "PMingLiU", "MingLiU", "Microsoft JhengHei", serif !important;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    color: #000 !important;
+  }
+
+  .page-panss .panss-summary {
+    color: #000 !important;
+  }
+
+  .page-panss .panss-form-title {
+    color: #000 !important;
+    border-bottom-color: #666;
+  }
+
+  .page-panss .panss-guide,
+  .page-panss .panss-totals {
+    background: #fff !important;
+    border-color: #888;
+    color: #000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page-panss .panss-progress {
+    color: #333 !important;
+  }
+
+  .page-panss .panss-score-table thead th {
+    position: static;
+    background: #e8eaed !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page-panss .panss-item-code {
+    background: #f3f4f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page-session {
+    background: #fff !important;
+    font-family: "Times New Roman", Times, "PMingLiU", "MingLiU", "Microsoft JhengHei", serif !important;
+    font-size: 11pt;
+    line-height: 1.4;
+    color: #000 !important;
+  }
+
+  .page-session .session-invalid-param {
+    display: none !important;
+  }
+
+  .page-session .session-document {
+    max-width: none;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .a4-sheet {
+    max-width: none;
+    min-height: auto;
+    margin: 0;
+    padding: 1rem;
+    border: none;
+    box-shadow: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* session 頁：底部操作列（儲存／列印／回首頁）已加 no-print；此處再保險隱藏 */
+  .page-session .session-footer-actions {
+    display: none !important;
+  }
+
+  .page-session .session-header-block,
+  .page-session .sheet-header {
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid #333;
+  }
+
+  .page-session .session-section-title {
+    border-bottom-color: #999;
+    color: #111;
+  }
+
+  .page-session .session-main-title {
+    color: #000 !important;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .page-session .session-meta-inline-item label {
+    color: #333 !important;
+  }
+
+  .page-session .session-line-input {
+    color: #000 !important;
+    border-bottom: 1px solid #333 !important;
+    background: transparent !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page-session .seat-map {
+    border-color: #999;
+    background: #fff;
+  }
+
+  .page-session .seat-map-slot {
+    border-color: #666 !important;
+    background: #fff !important;
+  }
+
+  .page-session .session-table-wrap {
+    border-color: #999;
+  }
+
+  .page-session .session-notes {
+    min-height: 6rem;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .session-notes {
+    border: 1px solid #999;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .session-record-table thead th {
+    background: #e8eaed !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 表內 PANSS 跳頁按鈕不列入印重點，避免干擾正式文件 */
+  .page-session .session-cell-btn .btn-panss {
+    display: none !important;
+  }
+
+  .btn-panss {
+    border: 1px solid #666;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

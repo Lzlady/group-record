@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系統登入</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-login">
+  <div class="a4-sheet login-document">
+    <header class="sheet-header login-header">
+      <h1 class="system-title">5I病房團體治療紀錄</h1>
+      <p class="system-subtitle">GROUP SESSION RECORD</p>
+    </header>
+
+    <section class="section login-section" aria-labelledby="login-heading">
+      <h2 id="login-heading" class="section-title">系統登入</h2>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="field login-field">
+          <label for="staffId">員工編號</label>
+          <input
+            type="text"
+            id="staffId"
+            name="employeeId"
+            autocomplete="off"
+            inputmode="numeric"
+            placeholder="請輸入員工編號"
+          >
+        </div>
+
+        <p id="login-error-msg" class="login-error-msg" role="alert" aria-live="polite" hidden></p>
+
+        <div class="login-actions">
+          <button type="submit" class="btn btn-primary-doc" id="login-submit-btn">登入</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="login.js" defer></script>
+</body>
+</html>
